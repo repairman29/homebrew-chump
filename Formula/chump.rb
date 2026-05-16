@@ -1,25 +1,25 @@
 class Chump < Formula
   desc "Self-hosted Rust agent: OpenAI-compatible inference, rich tools, SQLite state, optional web PWA and Discord"
   homepage "https://repairman29.github.io/chump/"
-  version "0.1.1"
+  version "0.1.2"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/repairman29/chump/releases/download/v0.1.1/chump-aarch64-apple-darwin.tar.xz"
-      sha256 "7ecd0aa8684417fe2829f998f0716913bbfab1ce21a3c2d42ba47e0d63e3dac8"
+      url "https://github.com/repairman29/chump/releases/download/v0.1.2/chump-aarch64-apple-darwin.tar.xz"
+      sha256 "d2f12693be78cf68864673026c028b3b284479a2dcdcd8354174c61ef0092ab9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/repairman29/chump/releases/download/v0.1.1/chump-x86_64-apple-darwin.tar.xz"
-      sha256 "a4b56ccb3f51742172a3ad35326e180202a1687e7331eaf840606fb75d1e98e2"
+      url "https://github.com/repairman29/chump/releases/download/v0.1.2/chump-x86_64-apple-darwin.tar.xz"
+      sha256 "924466563c4e6e96704e21f122e67699a3db89b28ea75a0711913e92d99bd422"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/repairman29/chump/releases/download/v0.1.1/chump-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "f4de6c08dfec5d9e0f7353864bf50d3385e7bbf0aa1e5698405c1608fe5d9ed0"
+      url "https://github.com/repairman29/chump/releases/download/v0.1.2/chump-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "7fc524b905dd48c45bae903996966998af63070c4b1f7fc17213a444a908b315"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/repairman29/chump/releases/download/v0.1.1/chump-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "7eccbb03007d8b20b55556e7f9f62ba69f7efa3145c39b8b91c3a344fc40abc9"
+      url "https://github.com/repairman29/chump/releases/download/v0.1.2/chump-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "e6eab6454d001d53d73f366e3204ff4f892b949c2b032e6d4165128ea389d667"
     end
   end
   license "MIT"
@@ -48,16 +48,16 @@ class Chump < Formula
 
   def install
     if OS.mac? && Hardware::CPU.arm?
-      bin.install "chump", "fleet-ws-echo", "quantum-tool-choice"
+      bin.install "bandit-replay", "chump", "fleet-ws-echo", "quantum-tool-choice"
     end
     if OS.mac? && Hardware::CPU.intel?
-      bin.install "chump", "fleet-ws-echo", "quantum-tool-choice"
+      bin.install "bandit-replay", "chump", "fleet-ws-echo", "quantum-tool-choice"
     end
     if OS.linux? && Hardware::CPU.arm?
-      bin.install "chump", "fleet-ws-echo", "quantum-tool-choice"
+      bin.install "bandit-replay", "chump", "fleet-ws-echo", "quantum-tool-choice"
     end
     if OS.linux? && Hardware::CPU.intel?
-      bin.install "chump", "fleet-ws-echo", "quantum-tool-choice"
+      bin.install "bandit-replay", "chump", "fleet-ws-echo", "quantum-tool-choice"
     end
 
     install_binary_aliases!
