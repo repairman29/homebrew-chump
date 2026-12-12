@@ -1,5 +1,5 @@
 class Chumpd < Formula
-  desc "MISSION-051 supervisor daemon v0: owns the worker pool as supervised child processes — no tmux, no launchd zoo. Ground-up step 2."
+  desc "Supervisor daemon that runs Chump fleet workers as child processes"
   homepage "https://repairman29.github.io/chump/"
   version "1.0.0"
   if OS.mac?
@@ -70,5 +70,9 @@ class Chumpd < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
+  end
+
+  test do
+    assert_match "chumpd #{version}", shell_output("#{bin}/chumpd --version")
   end
 end
