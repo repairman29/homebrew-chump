@@ -1,5 +1,5 @@
 class ChumpShip < Formula
-  desc "Ship trait + ManualShipPath for Chump's ship pipeline (INFRA-1229 planner + INFRA-2001 Phase 2 executor); concrete impl with PID-locked single-instance fixing INFRA-1532 by construction"
+  desc "Cross-platform ship and bot-merge pipeline executor for Chump"
   homepage "https://github.com/repairman29/chump/tree/main/crates/chump-ship"
   version "1.0.0"
   if OS.mac?
@@ -70,5 +70,9 @@ class ChumpShip < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
+  end
+
+  test do
+    assert_match "chump-ship #{version}", shell_output("#{bin}/chump-ship --version")
   end
 end

@@ -1,5 +1,5 @@
 class Chump < Formula
-  desc "Self-hosted Rust agent: OpenAI-compatible inference, rich tools, SQLite state, optional web PWA and Discord"
+  desc "Local-first coordinator for running multiple coding agents on one repository"
   homepage "https://repairman29.github.io/chump/"
   version "1.0.0"
   if OS.mac?
@@ -70,5 +70,9 @@ class Chump < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
+  end
+
+  test do
+    assert_match "chump #{version}", shell_output("#{bin}/chump --version")
   end
 end
