@@ -32,8 +32,11 @@ jobs:
       - name: brew style (formula audit cops)
         run: brew style --only-cops=FormulaAudit,FormulaAuditStrict repairman29/chump
 
+      # `--except=version`: current Homebrew calls the explicit `version` redundant
+      # (it is scanned from the /v1.0.0/ URL), but older Homebrew mis-scans it from
+      # the filename as "64-unknown-linux-gnu", so cargo-dist's `version` line stays.
       - name: brew audit
-        run: brew audit --strict --skip-style --tap repairman29/chump
+        run: brew audit --strict --skip-style --except=version --tap repairman29/chump
 
   install:
     needs: audit
